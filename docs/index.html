@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>X-Live: Decoupling Speaking and Acting in Real-Time Voice Agent</title>
+    <title>X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents</title>
     <meta
       name="description"
       content="X-Live is a full-duplex voice agent system that sustains conversation while asynchronous tasks execute. X-Live Dual uses an action-gated dual-branch architecture to decouple dialogue from structured tool calls; AsyncVoiceBench evaluates the full task lifecycle."
@@ -28,7 +28,7 @@
           <h1 class="hero-title">
             <span class="title-text">
               <span class="grad">X-Live:</span>
-              <span>Decoupling Speaking and Acting in Real-Time Voice Agent</span>
+              <span>Concurrent Speaking and Acting in Real-Time Voice Agents</span>
             </span>
           </h1>
 
@@ -84,33 +84,32 @@
         </div>
         <div class="section-body">
           <p class="abstract">
-            Real-time full-duplex voice agents aim to enable natural and
-            continuous human-machine interaction. However, maintaining fluent
-            conversation while executing complex, long-running tasks remains a
-            key challenge. Existing dual-agent systems often coordinate
-            natural-language responses and structured tool control within a
-            shared generation process, potentially disrupting conversational
-            continuity and timely task execution. To address this challenge, we
-            propose <strong>X-Live</strong>, a full-duplex voice agent system
-            that supports continuous conversation and asynchronous task
-            execution.
+            Real-time voice agents are evolving from pure conversation to
+            performing tasks for users during interaction, making it essential
+            to sustain natural dialogue while long-running tasks execute. Recent
+            frontend&ndash;backend dual-agent architectures separate real-time
+            conversation from backend execution, yet the frontend model still
+            handles speaking and acting within a single generation stream,
+            causing mutual interference. We present <strong>X-Live</strong>, a
+            full-duplex voice agent system for real-time conversation and
+            asynchronous background task execution.
           </p>
           <p class="abstract">
-            At its core, <strong>X-Live Dual</strong> introduces an action-gated
-            dual-branch architecture that combines a shared semantic backbone,
-            lightweight action gate, and action-conditioned generation to
-            separate dialogue responses from structured tool calls. This design
-            enables concurrent dialogue generation and task control. We further
-            introduce <strong>AsyncVoiceBench</strong>, a benchmark comprising
-            100 asynchronous interaction scenarios. On Full-Duplex-Bench v3,
-            X-Live Dual achieves the best task performance among open-source
-            systems and matches GPT-Realtime on tool selection, argument
-            accuracy, and Pass@1. On AsyncVoiceBench, it more than doubles the
-            Pass@1 of the strongest baseline, highlighting the effectiveness of
-            decoupling dialogue generation and tool control through the
-            proposed dual-branch architecture. Code, models, and benchmark are
-            available at
-            <a href="https://github.com/HengtaoWu/xlive">GitHub</a>.
+            Its frontend model, <strong>X-Live Dual</strong>, uses an
+            action-gated dual-branch architecture that generates natural
+            dialogue and tool control concurrently across two parallel branches.
+            Existing benchmarks, such as Full-Duplex-Bench v3, primarily focus
+            on synchronous tool invocation and do not cover long-running
+            asynchronous workflows. To bridge this gap, we introduce
+            <strong>AsyncVoiceBench</strong>, a streaming speech benchmark for
+            concurrent multi-task control and multi-turn dialogue. On
+            Full-Duplex-Bench v3, X-Live leads open-source systems and matches
+            or surpasses GPT-Realtime. On AsyncVoiceBench, it more than doubles
+            the strongest external baseline's Pass@1 (0.470 vs. 0.230) and
+            achieves substantial gains in response quality (0.471), naturalness
+            (0.618), and follow-up answer rate (72.4%), demonstrating the
+            effectiveness of dual-branch parallelism for speaking and acting.
+            Code, models, dataset, and benchmark are available at GitHub and HuggingFace.
           </p>
         </div>
       </section>
@@ -126,7 +125,7 @@
             <figure class="video-frame">
               <iframe
                 id="demo-en"
-                src="https://www.youtube-nocookie.com/embed/vzTP_cARu5A?controls=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3"
+                src="https://pan.sjtu.edu.cn/web/preview/media?name=en-1.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=b025435f8fb4417cab2075803a5ef2c5"
                 title="X-Live English demonstration video"
                 loading="lazy"
                 allow="encrypted-media; fullscreen; picture-in-picture"
@@ -134,7 +133,7 @@
                 allowfullscreen>
               </iframe>
             </figure>
-            <p class="demo-fallback">Trouble watching on YouTube? <a href="https://pan.sjtu.edu.cn/web/preview/media?name=en-1.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=b025435f8fb4417cab2075803a5ef2c5" target="_blank" rel="noopener">Watch on SJTU Cloud Drive</a>.</p>
+            <p class="demo-fallback">Trouble watching on SJTU Cloud Drive? <a href="https://www.youtube.com/watch?v=vzTP_cARu5A" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
             <p>The user asks in English for flights from Shanghai to Seattle and hotels in Seattle. X-Live responds naturally while delegating the searches to the backend.</p>
           </div>
           <div class="demo-item">
@@ -142,7 +141,7 @@
             <figure class="video-frame">
               <iframe
                 id="demo-zh"
-                src="https://www.youtube-nocookie.com/embed/t62HVNzV8qE?controls=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3"
+                src="https://pan.sjtu.edu.cn/web/preview/media?name=zh-1.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=4017e86f2550dab7cc68eca01952cd6c"
                 title="X-Live Chinese demonstration video"
                 loading="lazy"
                 allow="encrypted-media; fullscreen; picture-in-picture"
@@ -150,7 +149,7 @@
                 allowfullscreen>
               </iframe>
             </figure>
-            <p class="demo-fallback">Trouble watching on YouTube? <a href="https://pan.sjtu.edu.cn/web/preview/media?name=zh-1.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=4017e86f2550dab7cc68eca01952cd6c" target="_blank" rel="noopener">Watch on SJTU Cloud Drive</a>.</p>
+            <p class="demo-fallback">Trouble watching on SJTU Cloud Drive? <a href="https://www.youtube.com/watch?v=t62HVNzV8qE" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
             <p>The same travel planning scenario in Chinese. The user asks for flights from Shanghai to Seattle and hotels in Seattle, while X-Live keeps the conversation going during the background searches.</p>
           </div>
           <div class="demo-item">
@@ -158,7 +157,7 @@
             <figure class="video-frame">
               <iframe
                 id="demo-teaching"
-                src="https://www.youtube-nocookie.com/embed/9kwZEPb8ex0?controls=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3"
+                src="https://pan.sjtu.edu.cn/web/preview/media?name=zh-2.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=48daac8bece2ade51c443eadeb83cb66"
                 title="X-Live whiteboard teaching demonstration video"
                 loading="lazy"
                 allow="encrypted-media; fullscreen; picture-in-picture"
@@ -166,7 +165,7 @@
                 allowfullscreen>
               </iframe>
             </figure>
-            <p class="demo-fallback">Trouble watching on YouTube? <a href="https://pan.sjtu.edu.cn/web/preview/media?name=zh-2.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=48daac8bece2ade51c443eadeb83cb66" target="_blank" rel="noopener">Watch on SJTU Cloud Drive</a>.</p>
+            <p class="demo-fallback">Trouble watching on SJTU Cloud Drive? <a href="https://www.youtube.com/watch?v=9kwZEPb8ex0" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
             <p>X-Live explains Newton's three laws using a whiteboard. During the second law, the user says they want to stop studying and go out, demonstrating interruption and a change of topic.</p>
           </div>
           <div class="demo-item">
@@ -174,7 +173,7 @@
             <figure class="video-frame">
               <iframe
                 id="demo-multitasking"
-                src="https://www.youtube-nocookie.com/embed/AH2vZHMhHZE?controls=1&amp;rel=0&amp;playsinline=1&amp;iv_load_policy=3"
+                src="https://pan.sjtu.edu.cn/web/preview/media?name=zh-3.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=625680d268278554d073ea09aae0f788"
                 title="X-Live multitasking demonstration video"
                 loading="lazy"
                 allow="encrypted-media; fullscreen; picture-in-picture"
@@ -182,7 +181,7 @@
                 allowfullscreen>
               </iframe>
             </figure>
-            <p class="demo-fallback">Trouble watching on YouTube? <a href="https://pan.sjtu.edu.cn/web/preview/media?name=zh-3.mp4&amp;path=X-Live%20Demo&amp;previewPage=1&amp;spaceId=space1c2hm1mzbstrk&amp;from=share&amp;spaceOrgId=1&amp;showList=0&amp;shareToken=625680d268278554d073ea09aae0f788" target="_blank" rel="noopener">Watch on SJTU Cloud Drive</a>.</p>
+            <p class="demo-fallback">Trouble watching on SJTU Cloud Drive? <a href="https://www.youtube.com/watch?v=AH2vZHMhHZE" target="_blank" rel="noopener">Watch on YouTube</a>.</p>
             <p>The user requests a speech outline and an event registration page, then cancels the registration page. X-Live manages the tasks separately and delivers the completed speech outline.</p>
           </div>
         </div>
@@ -435,7 +434,7 @@
                   <td class="best">0.470</td>
                   <td class="best">0.471</td>
                   <td class="best">0.618</td>
-                  <td class="second">68.4</td>
+                  <td class="second">72.4</td>
                   <td>2.24</td>
                 </tr>
               </tbody>
@@ -459,10 +458,10 @@
             <button class="copy" id="copy-bib" type="button">Copy</button>
           </div>
           <pre id="bibtex">@misc{xlive2026,
-  title        = {X-Live: Decoupling Speaking and Acting in Real-Time Voice Agent},
+  title        = {X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents},
   author       = {Hengtao Wu and Zhanxun Liu and Ningkai Wu and Yifan Duan and Xie Chen},
   year         = {2026},
-  eprint       = {comming soon.},
+  eprint       = {coming soon},
   archivePrefix= {arXiv},
   primaryClass = {cs.SD},
   note         = {Preprint}

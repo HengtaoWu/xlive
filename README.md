@@ -3,7 +3,7 @@
     <img src="docs/assets/images/xlive-logo-readme.png" alt="X-Live Logo" width="300">
   </p>
   <p>
-    <b>X-Live: Decoupling Speaking and Acting in Real-Time Voice Agent</b><br>
+    <b>X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents</b><br>
     Talk naturally, delegate tasks quickly, and stay in the conversation.
   </p>
   <p>
@@ -46,26 +46,31 @@ Codex as the backend agent.
 
 ## 🚀 News
 
-- **2026.11.22** The sft training dataset of X-Live Base is released. [HuggingFace](https://huggingface.co/datasets/HengtaoWu/X-Live-SFT) | [ModelScope](https://www.modelscope.cn/datasets/HengtaoWu/X-Live-SFT)
+- **2026.11.22** The SFT training dataset of X-Live Base is released. [HuggingFace](https://huggingface.co/datasets/HengtaoWu/X-Live-SFT) | [ModelScope](https://www.modelscope.cn/datasets/HengtaoWu/X-Live-SFT)
 - **2026.11.20** We release X-Live Base, X-Live Dual, the inference framework, and AsyncVoiceBench.
 
-## 🧠 System and Model Design
+## 🧠 Model and System Design
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/assets/figures/xlive-architecture.png" alt="X-Live system architecture and interaction timeline" width="592">
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/assets/figures/xlive-dual-model.png" alt="X-Live Dual model architecture" width="297">
-    </td>
-  </tr>
-</table>
-</div>
+### X-Live Dual (Dual-Branch Frontend Model)
+
+Built on a frozen shared backbone (Layers 1–44), **X-Live Dual** introduces a lightweight **Action Gate** and **Action Embedding**, and splits the top layers (Layers 45–48) into two parallel decoding branches: a **Dialogue Branch** that immediately generates natural spoken responses for streaming TTS, and a **Tool Branch** activated on demand to emit structured tool calls concurrently. This avoids mutual interference between speaking and acting, enabling more natural dialogue and more controllable tool use.
 
 <p align="center">
-  <sub>Left: X-Live System architecture and interaction timeline. Right: X-Live Dual architecture.</sub>
+  <img src="docs/assets/figures/xlive-dual-model.png" alt="X-Live Dual model architecture" width="480">
+</p>
+<p align="center">
+  <sub>Action-gated dual-branch architecture of X-Live Dual.</sub>
+</p>
+
+### X-Live System (Full-Duplex Asynchronous System)
+
+**X-Live System** coordinates streaming speech components (ASR, Semantic VAD, TTS), the dual-branch frontend model, an asynchronous task runtime, and a backend-agnostic task agent. It sustains natural, continuous conversation while long-running background tasks execute in parallel, supporting on-the-fly task delegation (`Delegate`), modification (`Update`), inspection (`Inspect`), and cancellation (`Cancel`).
+
+<p align="center">
+  <img src="docs/assets/figures/xlive-architecture.png" alt="X-Live system architecture and continuous interaction timeline" width="780">
+</p>
+<p align="center">
+  <sub>Overall architecture of X-Live System (top) and continuous interaction timeline (bottom).</sub>
 </p>
 
 ## 🔥 Demo

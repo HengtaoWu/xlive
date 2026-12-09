@@ -3,7 +3,7 @@
     <img src="docs/assets/images/xlive-logo-readme.png" alt="X-Live Logo" width="300">
   </p>
   <p>
-    <b>X-Live：解耦实时语音 Agent 中的说话与行动</b><br>
+    <b>X-Live：让实时语音 Agent 边对话、边行动</b><br>
     自然交流、快速委派任务，并始终自然对话。
   </p>
   <p>
@@ -43,23 +43,28 @@
 - **2026.11.20** X-Live Base、X-Live Dual、推理框架及 AsyncVoiceBench 正式开源。
 
 
-## 🧠 System 和 Model 设计
+## 🧠 Model 与 System 设计
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" valign="top">
-      <img src="docs/assets/figures/xlive-architecture.png" alt="X-Live 系统架构与连续交互时间线" width="592">
-    </td>
-    <td align="center" valign="top">
-      <img src="docs/assets/figures/xlive-dual-model.png" alt="X-Live Dual 模型结构" width="297">
-    </td>
-  </tr>
-</table>
-</div>
+### X-Live Dual（双分支前端模型）
+
+**X-Live Dual** 在共享冻结主干（Layers 1–44）的基础上引入轻量级 **Action Gate** 与 **Action Embedding**，并在顶层（Layers 45–48）拆分为 **Dialogue Branch** 与 **Tool Branch** 两个并行解码分支：对话分支即时生成自然语言回复并流式送入 TTS，工具分支仅在需要任务操作时按需激活并并发输出结构化工具调用，从而避免说话与行动互相干扰，实现更自然的对话与更可控的工具调用。
 
 <p align="center">
-  <sub>左：X-Live System 的整体架构与交互时间线。右：X-Live Dual 的架构。</sub>
+  <img src="docs/assets/figures/xlive-dual-model.png" alt="X-Live Dual 模型架构" width="480">
+</p>
+<p align="center">
+  <sub>X-Live Dual 的动作门控双分支架构。</sub>
+</p>
+
+### X-Live System（全双工异步系统）
+
+**X-Live System** 将流式语音组件（ASR、Semantic VAD、TTS）、双分支前端模型、异步任务运行时与后端无关的任务 Agent 协同在一起，支持在后台长任务并发执行期间持续自然对话，并随时完成任务委派（Delegate）、修改（Update）、查询（Inspect）与取消（Cancel）。
+
+<p align="center">
+  <img src="docs/assets/figures/xlive-architecture.png" alt="X-Live 系统架构与连续交互时间线" width="780">
+</p>
+<p align="center">
+  <sub>X-Live System 整体架构（上）与连续交互时间线（下）。</sub>
 </p>
 
 
