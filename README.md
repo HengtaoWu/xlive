@@ -11,7 +11,7 @@
   </p>
   <p>
     <a href="https://hengtaowu.github.io/xlive/"><img src="https://img.shields.io/badge/🌐-Project%20Page-4C78D0" alt="Project Page"></a>
-    <a href="https://arxiv.org/abs/XXXX.XXXXX"><img src="https://img.shields.io/badge/-arXiv-B31B1B?logo=arxiv&logoColor=white&labelColor=555555" alt="arXiv"></a>
+    <a href="https://arxiv.org/abs/2612.14829"><img src="https://img.shields.io/badge/-arXiv-B31B1B?logo=arxiv&logoColor=white&labelColor=555555" alt="arXiv"></a>
     <a href="https://huggingface.co/HengtaoWu/X-Live-Base"><img src="https://img.shields.io/badge/%F0%9F%A4%97-X--Live%20Base-FFD21E" alt="X-Live Base on Hugging Face"></a>
     <a href="https://www.modelscope.cn/models/HengtaoWu/X-Live-Base"><img src="https://img.shields.io/static/v1?label=%E2%80%8B&message=X-Live%20Base&color=624AFF&logo=alibabacloud&logoColor=white" alt="X-Live Base on ModelScope"></a>
     <a href="https://huggingface.co/HengtaoWu/X-Live-Dual"><img src="https://img.shields.io/badge/%F0%9F%A4%97-X--Live%20Dual-FFD21E" alt="X-Live Dual on Hugging Face"></a>
@@ -46,6 +46,7 @@ Codex as the backend agent.
 
 ## 🚀 News
 
+- **2026.12.10** Our paper is now available on [arXiv](https://arxiv.org/abs/2612.14829).
 - **2026.11.22** The SFT training dataset of X-Live Base is released. [HuggingFace](https://huggingface.co/datasets/HengtaoWu/X-Live-SFT) | [ModelScope](https://www.modelscope.cn/datasets/HengtaoWu/X-Live-SFT)
 - **2026.11.20** We release X-Live Base, X-Live Dual, the inference framework, and AsyncVoiceBench.
 
@@ -200,7 +201,17 @@ setup, the seven metrics and evaluation limits.
 
 ## 🔖 Citation
 
-Coming soon.
+```bibtex
+@misc{wu2026xlive,
+  title         = {X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents},
+  author        = {Hengtao Wu and Zhanxun Liu and Ningkai Wu and Yifan Duan and Xie Chen},
+  year          = {2026},
+  eprint        = {2612.14829},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SD},
+  url           = {https://arxiv.org/abs/2612.14829}
+}
+```
 
 ## 📄 License
 
