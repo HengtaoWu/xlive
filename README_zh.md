@@ -43,6 +43,11 @@
 - **2026.11.22** X-Live Base 的 SFT 数据集公开。[HuggingFace](https://huggingface.co/datasets/HengtaoWu/X-Live-SFT) | [ModelScope](https://www.modelscope.cn/datasets/HengtaoWu/X-Live-SFT)
 - **2026.11.20** X-Live Base、X-Live Dual、推理框架及 AsyncVoiceBench 正式开源。
 
+## 🎬 介绍视频
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/384a0b6b-b056-468b-8021-4d4796c687ab" controls preload="metadata" width="100%"></video>
+</div>
 
 ## 🧠 Model 与 System 设计
 

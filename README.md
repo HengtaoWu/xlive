@@ -50,6 +50,12 @@ Codex as the backend agent.
 - **2026.11.22** The SFT training dataset of X-Live Base is released. [HuggingFace](https://huggingface.co/datasets/HengtaoWu/X-Live-SFT) | [ModelScope](https://www.modelscope.cn/datasets/HengtaoWu/X-Live-SFT)
 - **2026.11.20** We release X-Live Base, X-Live Dual, the inference framework, and AsyncVoiceBench.
 
+## 🎬 Overview Video
+
+<div align="center">
+  <video src="https://github.com/user-attachments/assets/384a0b6b-b056-468b-8021-4d4796c687ab" controls preload="metadata" width="100%"></video>
+</div>
+
 ## 🧠 Model and System Design
 
 ### X-Live Dual (Dual-Branch Frontend Model)

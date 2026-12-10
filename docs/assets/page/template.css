@@ -377,6 +377,20 @@ button {
   padding: var(--section-gap) var(--gutter) 0;
 }
 
+.teaser-section {
+  padding: clamp(20px, 3vw, 36px) var(--gutter) 0;
+}
+
+.teaser-video {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.teaser-video .demo-fallback {
+  margin-top: 10px;
+}
+
 #abstract.section {
   padding-top: var(--section-gap);
 }
