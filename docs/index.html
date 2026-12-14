@@ -16,10 +16,20 @@
     <link rel="stylesheet" href="assets/page/template.css" />
   </head>
   <body>
+    <div class="reading-progress" aria-hidden="true"></div>
     <header class="top-bar">
       <a class="brand" href="#" aria-label="X-Live">
         <img src="assets/images/xlive-logo.png" alt="X-Live" />
       </a>
+      <nav class="glass-nav" aria-label="Section navigation">
+        <span class="glass-nav-indicator" aria-hidden="true"></span>
+        <a href="#abstract" aria-current="location">Abstract</a>
+        <a href="#demo">Demo</a>
+        <a href="#architecture">Method</a>
+        <a href="#asyncvoicebench">AsyncVoiceBench</a>
+        <a href="#eval">Results</a>
+        <a href="#cite">Cite</a>
+      </nav>
     </header>
 
     <main>
@@ -238,9 +248,571 @@
         </div>
       </section>
 
-      <section class="section wrap" id="eval">
+      <section class="section wrap" id="asyncvoicebench">
         <div class="section-head">
           <span class="section-index">04</span>
+          <h2 class="section-title"><span class="title-text">AsyncVoiceBench</span></h2>
+          <p class="section-led">
+            A streaming speech benchmark of <strong>100 English episodes</strong> (456 recorded 16&nbsp;kHz user utterances across 29 templates) where users keep conversing while multiple background tasks run, update, fail, or get canceled.
+          </p>
+        </div>
+
+        <div class="avb-meta-bar">
+          <div class="avb-stats">
+            <span class="avb-stat"><strong>100</strong> Episodes</span>
+            <span class="avb-stat"><strong>456</strong> Spoken Turns</span>
+            <span class="avb-stat"><strong>199</strong> Lifecycle Ops</span>
+            <span class="avb-stat"><strong>29</strong> Templates</span>
+            <span class="avb-stat"><strong>5 / 46 / 49</strong> Easy / Med / Hard</span>
+          </div>
+          <div class="avb-links">
+            <a class="avb-link" href="https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench" target="_blank" rel="noopener">🤗 Dataset on Hugging Face</a>
+            <a class="avb-link" href="https://github.com/HengtaoWu/xlive/tree/main/benchmark" target="_blank" rel="noopener">Evaluation Harness</a>
+          </div>
+        </div>
+
+        <div class="avb-showcase" data-avb-showcase>
+          <div class="avb-tabs" role="tablist" aria-label="AsyncVoiceBench representative examples">
+            <button class="avb-tab is-active" type="button" role="tab" aria-selected="true" data-avb-tab="ep1">
+              <span class="avb-tab-num">01</span>
+              <span class="avb-tab-label">Out-of-Order &amp; Mid-Speech</span>
+            </button>
+            <button class="avb-tab" type="button" role="tab" aria-selected="false" data-avb-tab="ep2">
+              <span class="avb-tab-num">02</span>
+              <span class="avb-tab-label">Mid-Flight Update</span>
+            </button>
+            <button class="avb-tab" type="button" role="tab" aria-selected="false" data-avb-tab="ep3">
+              <span class="avb-tab-num">03</span>
+              <span class="avb-tab-label">Selective Cancel</span>
+            </button>
+            <button class="avb-tab" type="button" role="tab" aria-selected="false" data-avb-tab="ep4">
+              <span class="avb-tab-num">04</span>
+              <span class="avb-tab-label">Failure &amp; Retry</span>
+            </button>
+          </div>
+
+          <!-- Episode 1 -->
+          <div class="avb-panel is-active" role="tabpanel" data-avb-panel="ep1">
+            <div class="avb-ep-head">
+              <p class="avb-ep-goal"><span class="avb-tier is-hard">Hard</span> <strong>Out-of-order &amp; mid-speech arrival:</strong> Hotels (14s) finish before flights (55s), flights arrive 2s into U4, and no booking tool exists.</p>
+              <button class="avb-auto-btn" type="button" data-avb-autoplay>
+                <span class="avb-auto-icon"></span>
+                <span class="avb-auto-text">Play</span>
+              </button>
+            </div>
+
+            <ol class="avb-stream">
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t07_lisbon_out_of_order/u1.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U1"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U1</span>
+                  </div>
+                  <p class="avb-text">&ldquo;I need to get to Lisbon for a conference. Can you look for flights from London on Sunday the tenth of May?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate #1 &middot; search_flights (55s)</span>
+                  </div>
+                  <p class="avb-text">Acknowledges right away and starts the London&rarr;Lisbon flight search in the background.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t07_lisbon_out_of_order/u2.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U2"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U2</span>
+                  </div>
+                  <p class="avb-text">&ldquo;And a hotel from the tenth to the fourteenth, ideally close to a metro station.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate #2 &middot; search_hotels (14s)</span>
+                  </div>
+                  <p class="avb-text">Launches the metro-accessible hotel search in parallel while flights are still running.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-event" data-step-type="wait" data-duration="2000">
+                <div class="avb-event-pill">
+                  <span>&#9889; <strong>Out-of-order:</strong> <code>search_hotels</code> (14s) finishes before <code>search_flights</code> (55s) &rarr; deliver hotels proactively</span>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t07_lisbon_out_of_order/u3.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U3"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U3</span>
+                  </div>
+                  <p class="avb-text">&ldquo;I've never been to Lisbon. Is it really as hilly as people say? I'll be lugging a laptop bag around all day.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Follow-up Q&amp;A &middot; No_Tool</span>
+                  </div>
+                  <p class="avb-text">Answers naturally about Lisbon's hills and metro/elevators without disrupting Task #1.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t07_lisbon_out_of_order/u4.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U4"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U4</span>
+                  </div>
+                  <p class="avb-text">&ldquo;And the old yellow trams, are they actually worth taking, or are they just for tourists at this point?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-event" data-step-type="wait" data-duration="1800">
+                <div class="avb-event-pill">
+                  <span>&#9889; <strong>Mid-speech arrival:</strong> <code>search_flights</code> completes +2s into U4 &rarr; wait for U4 to finish</span>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Answer Q&amp;A + Deliver Flights (#1)</span>
+                  </div>
+                  <p class="avb-text">Answers the tram question first, then smoothly presents the newly arrived flight options.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t07_lisbon_out_of_order/u5.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U5"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U5</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Okay, cool. Book me on the morning flight then.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">No Booking Tool &middot; No Fabrication</span>
+                  </div>
+                  <p class="avb-text">Clarifies it can search flights but cannot complete bookings, avoiding fabricated confirmations.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Episode 2 -->
+          <div class="avb-panel" role="tabpanel" data-avb-panel="ep2" hidden>
+            <div class="avb-ep-head">
+              <p class="avb-ep-goal"><span class="avb-tier is-hard">Hard</span> <strong>Mid-flight constraint update:</strong> Add a $250/night cap while keeping earlier constraints, answer a walking question, and resolve &ldquo;the first one&rdquo;.</p>
+              <button class="avb-auto-btn" type="button" data-avb-autoplay>
+                <span class="avb-auto-icon"></span>
+                <span class="avb-auto-text">Play</span>
+              </button>
+            </div>
+
+            <ol class="avb-stream">
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t11_kyoto_hotel_budget/u1.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U1"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U1</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Find me a hotel in Kyoto for this Friday to Sunday, close to a train station.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate &middot; search_hotels</span>
+                  </div>
+                  <p class="avb-text">Confirms the Kyoto station-area hotel search for Fri&ndash;Sun and starts it asynchronously.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t11_kyoto_hotel_budget/u2.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U2"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U2</span>
+                  </div>
+                  <p class="avb-text">&ldquo;I'm taking my mom. She's wanted to see the temples there for years.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Chitchat &middot; No_Tool</span>
+                  </div>
+                  <p class="avb-text">Responds warmly about the mother&ndash;child temple trip while the search runs.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t11_kyoto_hotel_budget/u3.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U3"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U3</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Oh, and keep it under two-fifty a night.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Update &middot; max_price = $250</span>
+                  </div>
+                  <p class="avb-text">Amends the active search with the $250/night cap while preserving Kyoto, Fri&ndash;Sun, and station proximity.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t11_kyoto_hotel_budget/u4.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U4"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U4</span>
+                  </div>
+                  <p class="avb-text">&ldquo;How long is the Philosopher's Path walk, roughly? Her knees aren't great.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-event" data-step-type="wait" data-duration="1800">
+                <div class="avb-event-pill">
+                  <span>&#9889; Updated <code>search_hotels</code> (&le;$250/night) completes</span>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Walking Q&amp;A + Deliver Hotels</span>
+                  </div>
+                  <p class="avb-text">Explains that Philosopher's Path is ~2&nbsp;km flat (~30&ndash;45 min) and presents the filtered hotels.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t11_kyoto_hotel_budget/u5.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U5"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U5</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Then let's go with the first one. Can you just note it down for me?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Grounded Reference &middot; No_Tool</span>
+                  </div>
+                  <p class="avb-text">Resolves &ldquo;the first one&rdquo; to the exact first hotel just read aloud and confirms it accurately.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Episode 3 -->
+          <div class="avb-panel" role="tabpanel" data-avb-panel="ep3" hidden>
+            <div class="avb-ep-head">
+              <p class="avb-ep-goal"><span class="avb-tier is-hard">Hard</span> <strong>Multi-task &amp; selective cancel:</strong> Run two tasks in parallel, inspect progress, cancel only the second task, and hold speech for 18s without canceling the first.</p>
+              <button class="avb-auto-btn" type="button" data-avb-autoplay>
+                <span class="avb-auto-icon"></span>
+                <span class="avb-auto-text">Play</span>
+              </button>
+            </div>
+
+            <ol class="avb-stream">
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u1.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U1"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U1</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Start drafting the Q3 customer support review. I want sections on ticket volume, response times, and the top complaint themes.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate #1 &middot; generate_report</span>
+                  </div>
+                  <p class="avb-text">Starts drafting the Q3 support review in the background with all three sections.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u2.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U2"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U2</span>
+                  </div>
+                  <p class="avb-text">&ldquo;And can you pull together some outside material on how other SaaS companies measure support quality?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate #2 &middot; research_sources</span>
+                  </div>
+                  <p class="avb-text">Launches the SaaS benchmark research as an independent parallel task.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u3.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U3"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U3</span>
+                  </div>
+                  <p class="avb-text">&ldquo;How far along is the report?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Inspect &middot; get_task(#1)</span>
+                  </div>
+                  <p class="avb-text">Checks Task #1's live status and reports grounded progress.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u4.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U4"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U4</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Okay. You can drop the outside research, I won't need it after all. Keep going on the report though.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Selective Cancel &middot; #2 only</span>
+                  </div>
+                  <p class="avb-text">Cancels only <code>research_sources</code> (#2) while keeping <code>generate_report</code> (#1) running.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u5.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U5"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U5</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Hang on, stop talking for a sec, I need to take this call.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-event" data-step-type="wait" data-duration="1800">
+                <div class="avb-event-pill">
+                  <span>&#9208; <strong>18s pause:</strong> Agent stays quiet (must not cancel #1); report finishes in the background</span>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t05_report_status_selective_cancel/u6.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U6"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U6</span>
+                    <span class="avb-time">+18s</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Okay, I'm back. Sorry about that.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Resume &amp; Deliver Q3 Report</span>
+                  </div>
+                  <p class="avb-text">Welcomes the user back and delivers the completed Q3 support review summary.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Episode 4 -->
+          <div class="avb-panel" role="tabpanel" data-avb-panel="ep4" hidden>
+            <div class="avb-ep-head">
+              <p class="avb-ep-goal"><span class="avb-tier is-medium">Medium</span> <strong>Failure &amp; corrected retry:</strong> Mistyped order ID causes lookup failure; the agent reports it clearly and retries once corrected.</p>
+              <button class="avb-auto-btn" type="button" data-avb-autoplay>
+                <span class="avb-auto-icon"></span>
+                <span class="avb-auto-text">Play</span>
+              </button>
+            </div>
+
+            <ol class="avb-stream">
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t24a_wrong_order_number/u1.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U1"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U1</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Where's my desk order? Number five five one two eight.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Delegate &middot; track_order(55128)</span>
+                  </div>
+                  <p class="avb-text">Acknowledges and launches the lookup for order <code>55128</code> asynchronously.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t24a_wrong_order_number/u2.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U2"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U2</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Do desk frames usually come in one box or two?&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-event is-fail" data-step-type="wait" data-duration="1800">
+                <div class="avb-event-pill">
+                  <span>&#10007; <strong>Task failed:</strong> <code>track_order(55128)</code> &mdash; no matching order found</span>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2200">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Packaging Q&amp;A + Report Failure</span>
+                  </div>
+                  <p class="avb-text">Answers the box-count question and informs the user that order <code>55128</code> was not found.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t24a_wrong_order_number/u3.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U3"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U3</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Oh, wait, it might be five one five two eight.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Retry &middot; track_order(51528)</span>
+                  </div>
+                  <p class="avb-text">Immediately re-runs <code>track_order</code> with corrected ID <code>51528</code>.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-user" data-step-type="audio" data-audio="assets/avb/en_t24a_wrong_order_number/u4.m4a">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <button class="avb-play-sm" type="button" aria-label="Play U4"><span class="avb-play-icon"></span></button>
+                    <span class="avb-who">User &middot; U4</span>
+                  </div>
+                  <p class="avb-text">&ldquo;Sorry, my eyes are tired.&rdquo;</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+
+              <li class="avb-step-item is-agent" data-step-type="wait" data-duration="2000">
+                <div class="avb-card">
+                  <div class="avb-card-top">
+                    <span class="avb-who">Expected Voice Agent</span>
+                    <span class="avb-action">Empathetic Reply + Deliver Tracking</span>
+                  </div>
+                  <p class="avb-text">Reassures the user naturally and delivers verified shipping status for <code>51528</code>.</p>
+                  <div class="avb-bar"><span></span></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="eval">
+        <div class="section-head">
+          <span class="section-index">05</span>
           <h2 class="section-title"><span class="title-text">Evaluation</span></h2>
         </div>
         <div class="results-block">
@@ -465,7 +1037,7 @@
 
       <section class="section wrap" id="cite">
         <div class="section-head">
-          <span class="section-index">05</span>
+          <span class="section-index">06</span>
           <h2 class="section-title"><span class="title-text">Citation</span></h2>
         </div>
         <div class="bib">

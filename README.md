@@ -16,6 +16,7 @@
     <a href="https://www.modelscope.cn/models/HengtaoWu/X-Live-Base"><img src="https://img.shields.io/static/v1?label=%E2%80%8B&message=X-Live%20Base&color=624AFF&logo=alibabacloud&logoColor=white" alt="X-Live Base on ModelScope"></a>
     <a href="https://huggingface.co/HengtaoWu/X-Live-Dual"><img src="https://img.shields.io/badge/%F0%9F%A4%97-X--Live%20Dual-FFD21E" alt="X-Live Dual on Hugging Face"></a>
     <a href="https://www.modelscope.cn/models/HengtaoWu/X-Live-Dual"><img src="https://img.shields.io/static/v1?label=%E2%80%8B&message=X-Live%20Dual&color=624AFF&logo=alibabacloud&logoColor=white" alt="X-Live Dual on ModelScope"></a>
+    <a href="https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-AsyncVoiceBench-FFD21E" alt="AsyncVoiceBench on Hugging Face"></a>
     <a href="#install"><img src="https://img.shields.io/badge/📦-Quick%20Start-5D82C7" alt="Quick Start"></a>
   </p>
 </div>
@@ -197,13 +198,19 @@ contract in `src/xlive/speech/contracts.py` and wire it in
 `src/xlive/application.py`. The frontend model only needs an
 OpenAI-compatible endpoint.
 
-## AsyncVoiceBench
+## 📊 AsyncVoiceBench
 
-[AsyncVoiceBench](benchmark/README.md) evaluates conversation while background
-tasks run, including updates, cancellations, multiple tasks and asynchronous result
-delivery. It includes 100 English episodes, 456 recorded user utterances, a task
-sandbox, a system-independent duplex audio runner and programmatic/LLM scoring. See its README for
-setup, the seven metrics and evaluation limits.
+**AsyncVoiceBench (AVB)** evaluates real-time voice agents on sustaining natural conversation while long-running background tasks execute, update, fail, or get canceled. It comprises **100 English episodes** (**5 Easy / 46 Medium / 49 Hard**) with **456** recorded 16 kHz user utterances across **29** asynchronous interaction templates and **199** lifecycle operations (`delegate`, `update`, `inspect`, `cancel`, `retry`), covering scenarios such as out-of-order and mid-speech result delivery, mid-flight constraint updates, selective cancellation, and failure recovery.
+
+- **Evaluation Harness & Metrics**: [benchmark/README.md](benchmark/README.md) (task sandbox, system-independent duplex audio runner, and 7 programmatic/LLM metrics)
+- **Interactive Examples**: [Project Page — AsyncVoiceBench](https://hengtaowu.github.io/xlive/#asyncvoicebench)
+- **Dataset (Hugging Face)**: [HengtaoWu/AsyncVoiceBench](https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench)
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("HengtaoWu/AsyncVoiceBench")
+```
 
 ## 🔖 Citation
 

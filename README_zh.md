@@ -16,6 +16,7 @@
     <a href="https://www.modelscope.cn/models/HengtaoWu/X-Live-Base"><img src="https://img.shields.io/static/v1?label=%E2%80%8B&message=X-Live%20Base&color=624AFF&logo=alibabacloud&logoColor=white" alt="X-Live Base on ModelScope"></a>
     <a href="https://huggingface.co/HengtaoWu/X-Live-Dual"><img src="https://img.shields.io/badge/%F0%9F%A4%97-X--Live%20Dual-FFD21E" alt="X-Live Dual on Hugging Face"></a>
     <a href="https://www.modelscope.cn/models/HengtaoWu/X-Live-Dual"><img src="https://img.shields.io/static/v1?label=%E2%80%8B&message=X-Live%20Dual&color=624AFF&logo=alibabacloud&logoColor=white" alt="X-Live Dual on ModelScope"></a>
+    <a href="https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-AsyncVoiceBench-FFD21E" alt="AsyncVoiceBench on Hugging Face"></a>
     <a href="#install"><img src="https://img.shields.io/badge/📦-Quick%20Start-5D82C7" alt="Quick Start"></a>
   </p>
 </div>
@@ -177,12 +178,19 @@ X-Live 采用 Xtalk 框架的级联结构：每个环节都是独立适配器，
 `src/xlive/speech/contracts.py` 中的 `StreamingASRAdapter` / `TurnStateAdapter`
 接口实现新适配器，并在 `src/xlive/application.py` 中接入。前端模型只需提供 OpenAI 兼容接口。
 
-## AsyncVoiceBench
+## 📊 AsyncVoiceBench
 
-[AsyncVoiceBench](benchmark/README.md) 测试后台任务执行期间的持续对话、
-任务修改与取消、多任务管理及异步结果交付。包含 100 条英文场景、456 段用户录音、
-任务沙盒、通用双工语音接入接口和程序化／LLM 评分工具。使用方法、七个指标及评测
-边界见 benchmark 的 README。
+**AsyncVoiceBench (AVB)** 用于评测实时语音 Agent 在后台任务并行执行、修改、失败或取消过程中维持自然对话的能力。数据集包含 **100 个英文场景**（**5 Easy / 46 Medium / 49 Hard**）、**456 段**真实 16 kHz 用户录音，覆盖 **29 种**异步交互模板与 **199 次**生命周期操作（`delegate`、`update`、`inspect`、`cancel`、`retry`），涵盖乱序与说话中结果到达、执行中约束修改、选择性取消以及失败重试等场景。
+
+- **评测框架与指标说明**：[benchmark/README.md](benchmark/README.md)（任务沙盒、通用双工语音接入接口与 7 项程序化／LLM 指标）
+- **交互式示例展示**：[Project Page — AsyncVoiceBench](https://hengtaowu.github.io/xlive/#asyncvoicebench)
+- **数据集（Hugging Face）**：[HengtaoWu/AsyncVoiceBench](https://huggingface.co/datasets/HengtaoWu/AsyncVoiceBench)
+
+```python
+from datasets import load_dataset
+
+ds = load_dataset("HengtaoWu/AsyncVoiceBench")
+```
 
 ## 🔖 引用
 
