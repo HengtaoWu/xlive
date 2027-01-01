@@ -1,0 +1,9 @@
+{
+  "model_url": "http://127.0.0.1:8002/v1",
+  "asr_url": "ws://127.0.0.1:8003",
+  "tts_url": "http://127.0.0.1:8004",
+  "turn_url": "ws://127.0.0.1:8005/turn",
+  "runtime_port": 8032,
+  "codex_model": "gpt-6-astra",
+  "reasoning_effort": "medium"
+}

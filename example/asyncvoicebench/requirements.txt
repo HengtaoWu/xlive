@@ -1,0 +1,2 @@
+onnxruntime
+mcp>=1.20,<2

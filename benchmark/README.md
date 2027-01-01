@@ -24,6 +24,8 @@ python -m async_voice_bench.index_audio
 
 ## Connect an agent
 
+For X-Live Dual with a Codex backend, see the [runnable adapter and sandbox bridge](../example/asyncvoicebench/README.md).
+
 Implement an async factory `module:create_agent(config, runtime)` returning the [DuplexAgent interface](async_voice_bench/audio_agent.py):
 
 | Method | Purpose |
